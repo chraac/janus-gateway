@@ -1946,6 +1946,15 @@ function Janus(gatewayCallbacks) {
 					}
 				};
 				event.track.onunmute = function(ev) {
+					if (ev == null) {
+						// FIXME: Ugly hack for NULL event: https://github.com/pikvm/pikvm/issues/1084
+						try {
+							pluginHandle.onremotestream(null);
+							return;
+						} catch (e) {
+							Janus.error(e);
+						}
+					}
 					Janus.log("Remote track flowing again:", ev);
 					if(trackMutedTimeoutId != null) {
 						clearTimeout(trackMutedTimeoutId);
